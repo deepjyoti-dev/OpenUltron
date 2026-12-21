@@ -1,0 +1,20 @@
+# Drop-in free local-first override for OpenUltron-main/configs/ultron/config.toml
+[engine]
+default_provider = "ollama"
+fallback_providers = ["llamacpp", "openai_compat"]
+base_url = "http://127.0.0.1:11434/v1"
+router_url = "http://127.0.0.1:8790"
+
+[models]
+default = "qwen2.5-coder:14b"
+fast = "qwen2.5-coder:3b"
+reasoning = "deepseek-r1:14b"
+vision = "llama3.2-vision:11b"
+
+[memory]
+backend = "sqlite-wal"
+path = "./data/ultron_memory.db"
+
+[security]
+enforce_approval_gates = true
+allow_external_telemetry = false
